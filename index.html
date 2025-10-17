@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DREAM TECH INNOVATIONS</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0a0f24, #000);
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      color: #ffdd55;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffdd55;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+      animation: fadeIn 3s ease forwards;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #ffdd55;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideUp 2s ease forwards 0.5s;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .hero h3 {
+      font-size: 1.2rem;
+      color: #ccc;
+      margin-bottom: 25px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideUp 2s ease forwards 0.8s;
+    }
+
+    .hero p {
+      max-width: 600px;
+      line-height: 1.6;
+      font-size: 1.1rem;
+      color: #bbb;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideUp 2s ease forwards 1.2s;
+    }
+
+    /* Stars background */
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: transparent;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #ffdd55;
+      opacity: 0.6;
+      border-radius: 50%;
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    /* Modal (product popup) */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .modal-content {
+      background: #0c1026;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 221, 85, 0.2);
+    }
+
+    .modal-content h2 {
+      color: #ffdd55;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      background: #ffdd55;
+      color: #000;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .close-btn:hover {
+      background: #ffea80;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DREAM TECH INNOVATIONS</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#" id="products-link">Products</a>
+      <a href="#">Experience</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="stars" id="stars"></div>
+    <h2>DREAM TECH INNOVATIONS</h2>
+    <h3>Smart solutions for a smarter life.</h3>
+    <p>
+      Dream Tech Innovations is a forward-thinking company focused on creating 
+      high-quality and eco-friendly technology products designed to improve people’s lives.
+    </p>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <h2>SleepPod</h2>
+      <p>Coming soon...</p>
+      <button class="close-btn" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Stars background generator
+    const starsContainer = document.getElementById("stars");
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.animationDelay = Math.random() * 4 + "s";
+      starsContainer.appendChild(star);
+    }
+
+    // Modal logic
+    const productsLink = document.getElementById("products-link");
+    const modal = document.getElementById("productModal");
+    const closeModal = document.getElementById("closeModal");
+
+    productsLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      modal.style.display = "flex";
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
